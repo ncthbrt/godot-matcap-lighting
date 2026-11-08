@@ -41,7 +41,7 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"MatcapMaterial": {
+"Material": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://Matcaps/MatcapMaterial.tres",
 "use_external/path": "uid://dxqhy4mjlketp"

@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://dc2relr3qevet"]
+
+[ext_resource type="PackedScene" uid="uid://cmyan3cmly01x" path="res://Matcaps/Teapot.glb" id="1_7c4u2"]
+[ext_resource type="SphereMesh" uid="uid://bpd43epi3hq5b" path="res://Matcaps/Sphere.tres" id="2_d5qfu"]
+[ext_resource type="Material" uid="uid://dxqhy4mjlketp" path="res://Matcaps/MatcapMaterial.tres" id="3_uniji"]
+[ext_resource type="Material" uid="uid://dh3sgx8numvx7" path="res://Matcaps/MatcapMaterialPlane.tres" id="4_nqvat"]
+
+[sub_resource type="Environment" id="Environment_7c4u2"]
+background_mode = 1
+background_color = Color(0, 0.112000026, 0.56, 1)
+background_energy_multiplier = 2.61
+ambient_light_energy = 0.0
+reflected_light_source = 1
+tonemap_mode = 4
+tonemap_exposure = 0.61
+tonemap_agx_contrast = 2.55
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.61
+glow_strength = 1.15
+glow_bloom = 0.27
+glow_hdr_threshold = 1.31
+glow_hdr_scale = 2.46
+glow_hdr_luminance_cap = 31.92
+glow_map_strength = 0.78
+fog_light_color = Color(0.37899977, 0.41111636, 0.46108228, 1)
+fog_light_energy = 1.25
+fog_density = 0.0217
+fog_height_density = 5.2296
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.1401
+volumetric_fog_albedo = Color(0.91, 0.8878567, 0.24569999, 1)
+volumetric_fog_emission = Color(0.47, 0, 0.3211667, 1)
+volumetric_fog_gi_inject = 1.34
+volumetric_fog_anisotropy = -0.22
+volumetric_fog_length = 119.78
+
+[sub_resource type="PrismMesh" id="PrismMesh_nqvat"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dlcij"]
+
+[node name="Node3D" type="Node3D" unique_id=1164830153]
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1163034241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 2)
+environment = SubResource("Environment_7c4u2")
+current = true
+fov = 66.0
+far = 20.53
+
+[node name="Teapot" parent="." unique_id=2116033524 instance=ExtResource("1_7c4u2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=265328627]
+transform = Transform3D(0.61639696, -0.7852707, -0.05834973, 0.021877825, -0.056993693, 0.9981347, -0.7871315, -0.61652386, -0.017950725, 0, 0, 0)
+light_color = Color(0.92, 0.43240005, 0.65994674, 1)
+light_energy = 4.139
+light_volumetric_fog_energy = 2.027
+light_angular_distance = 7.47
+light_specular = 3.294
+shadow_enabled = true
+shadow_blur = 1.83
+directional_shadow_split_1 = 0.318
+directional_shadow_split_2 = 0.642
+directional_shadow_split_3 = 0.829
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.174
+directional_shadow_max_distance = 10.6
+directional_shadow_pancake_size = 84.3
+sky_mode = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=577408328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 1.01, 0)
+mesh = ExtResource("2_d5qfu")
+surface_material_override/0 = ExtResource("4_nqvat")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1640432841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.95, 0)
+material_override = ExtResource("3_uniji")
+mesh = SubResource("PrismMesh_nqvat")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=693207785]
+transform = Transform3D(0.8886173, 0, 0.45864955, 0, 1, 0, -0.45864958, 0, 0.8886173, 1.958, 2.32, 0)
+light_color = Color(0.71878314, 0.44795698, 1, 1)
+light_energy = 1.474
+light_indirect_energy = 3.415
+light_volumetric_fog_energy = 0.638
+light_size = 0.139
+light_specular = 0.0
+shadow_bias = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 163.65
+distance_fade_length = 40.91
+omni_range = 4.105
+omni_attenuation = -2.693
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=562145317]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0.13, 0)
+mesh = SubResource("PlaneMesh_dlcij")
+surface_material_override/0 = ExtResource("4_nqvat")

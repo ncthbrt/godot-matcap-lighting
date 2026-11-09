@@ -12,25 +12,25 @@ background_color = Color(0.62059855, 0.45279187, 0.12350354, 1)
 background_energy_multiplier = 1.5
 ambient_light_source = 1
 ambient_light_energy = 0.0
-tonemap_mode = 2
+tonemap_mode = 4
 tonemap_exposure = 0.42
 tonemap_white = 2.3
-tonemap_agx_white = 16.89
-tonemap_agx_contrast = 1.62
+tonemap_agx_white = 2.93
+tonemap_agx_contrast = 1.77
 glow_enabled = true
 glow_normalized = true
-glow_intensity = 1.42
+glow_intensity = 1.88
 glow_strength = 0.97
-glow_bloom = 0.47
+glow_bloom = 0.59
 glow_blend_mode = 0
-glow_hdr_threshold = 0.81
+glow_hdr_threshold = 0.85
 glow_map_strength = 0.6
 fog_light_color = Color(0.37899977, 0.41111636, 0.46108228, 1)
 fog_light_energy = 1.25
 fog_density = 0.0217
 fog_height_density = 5.2296
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.0156
+volumetric_fog_density = 0.0472
 volumetric_fog_albedo = Color(0.37187055, 0.6204995, 0.87350637, 1)
 volumetric_fog_emission = Color(0.25030932, 0.49231848, 0.8221194, 1)
 volumetric_fog_gi_inject = 1.34
@@ -49,23 +49,27 @@ volumetric_fog_sky_affect = 0.187
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 1.91)
 environment = SubResource("Environment_7c4u2")
 current = true
-fov = 66.0
-far = 20.53
+fov = 59.1
+far = 63.03
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1644692361]
-transform = Transform3D(0.9569659, -0.03607267, 0.28794962, -0.21766397, 0.5670341, 0.7944147, -0.1919339, -0.82290405, 0.5347806, 0, 25.029999, 4.7683716e-07)
+transform = Transform3D(-0.9344096, -0.226134, 0.27521265, 0.33438998, -0.2906808, 0.89648646, -0.122727096, 0.92971396, 0.3472319, 0, 25.029999, 4.7683716e-07)
 light_color = Color(0.97, 0.9389601, 0.5044, 1)
+light_energy = 0.998
+light_indirect_energy = 0.0
 light_volumetric_fog_energy = 3.053
-shadow_normal_bias = 1.019
+shadow_enabled = true
+shadow_normal_bias = 1.947
 shadow_opacity = 0.0
-shadow_blur = 0.076
+shadow_blur = 0.0
 directional_shadow_split_1 = 0.38
 directional_shadow_split_2 = 0.533
-directional_shadow_split_3 = 0.78
+directional_shadow_split_3 = 0.785
 directional_shadow_blend_splits = true
 directional_shadow_fade_start = 0.199
 directional_shadow_max_distance = 140.1
 directional_shadow_pancake_size = 684.5
+sky_mode = 1
 
 [node name="Teapot" parent="." unique_id=2116033524 instance=ExtResource("1_7c4u2")]
 transform = Transform3D(0.96126163, 0, -0.2756375, 0, 1, 0, 0.2756375, 0, 0.96126163, 0, 0, -4)
@@ -77,11 +81,12 @@ mesh = ExtResource("2_d5qfu")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1640432841]
 transform = Transform3D(1, 0, 0, 0, 0.92050487, -0.39073113, 0, 0.39073113, 0.92050487, -0.88, 0.95, 0)
-material_override = ExtResource("3_uniji")
 mesh = SubResource("SphereMesh_1e0yn")
+surface_material_override/0 = ExtResource("3_uniji")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=355279338]
 transform = Transform3D(1, 0, 0, 0, 0.92050487, -0.39073113, 0, 0.39073113, 0.92050487, -0.88, 0.95, 0)
+visible = false
 mesh = SubResource("SphereMesh_1e0yn")
 
 [node name="Monkey" parent="." unique_id=1515414089 instance=ExtResource("4_3uixo")]
@@ -90,23 +95,21 @@ visible = false
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=693207785]
 transform = Transform3D(0.9438009, 0, 0.3305144, 0, 1, 0, -0.3305144, 0, 0.9438009, 3.668, 2.83, -0.68)
-visible = false
-light_color = Color(0.26, 1, 0.98766667, 1)
+light_color = Color(1, 0.12156863, 0.13725491, 1)
 light_energy = 6.586
-light_indirect_energy = 2.052
-light_volumetric_fog_energy = 6.253
-light_size = 0.278
+light_indirect_energy = 3.619
+light_volumetric_fog_energy = 8.368
+light_size = 0.196
 light_specular = 0.0
 shadow_enabled = true
 shadow_blur = 0.849
 distance_fade_begin = 0.0
 distance_fade_shadow = 96.37
 distance_fade_length = 25.45
-omni_range = 3.358
-omni_attenuation = -0.529
-omni_shadow_mode = 0
+omni_range = 3.082
+omni_attenuation = 0.811
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=562145317]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0.13, 0)
+transform = Transform3D(1000, 0, 0, 0, 1000, 0, 0, 0, 1000, 0, 0.13, 0)
 mesh = SubResource("PlaneMesh_dlcij")
 surface_material_override/0 = ExtResource("4_nqvat")

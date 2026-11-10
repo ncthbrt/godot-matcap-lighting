@@ -50,8 +50,7 @@ void fragment() {
 
 void light() {
 	vec3 worldLight =  LIGHT;
-	vec3 worldNormal =  NORMAL;
-	float oneMinusBlendFactor = 1.0 - matcapBlend;
+	vec3 worldNormal =  NORMAL;	
 	vec3 matcapDirection = vec3(matcapRadius, matcapRadius, 1) * normalize(vec3(dot(tangent, worldLight), dot(binormal, worldLight), dot(worldNormal, worldLight)));
 	vec2 matcapUV = matcapDirection.xy;	
 	vec2 matcapUV1 = vec2(0.25, 0.5) * matcapUV + vec2(0.25, 0.5);

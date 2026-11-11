@@ -34,11 +34,11 @@ lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3
 
 nonMetallicMatcaps={
 "type": "sampler3D",
-"value": ""
+"value": "res://Matcaps/reference_matcaps_nonmetal.exr"
 }
 metallicMatcaps={
 "type": "sampler3D",
-"value": ""
+"value": "res://Matcaps/reference_matcaps_metal.exr"
 }
 matcapRadius={
 "type": "float",

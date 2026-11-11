@@ -53,7 +53,7 @@ fov = 59.1
 far = 63.03
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1644692361]
-transform = Transform3D(-0.9344096, -0.226134, 0.27521265, 0.33438998, -0.2906808, 0.89648646, -0.122727096, 0.92971396, 0.3472319, 0, 25.029999, 4.7683716e-07)
+transform = Transform3D(-0.65749675, -0.68644774, -0.31062403, 0.74661326, -0.649021, -0.14608303, -0.10132314, -0.32796517, 0.93924034, 0, 25.029999, 4.7683716e-07)
 light_color = Color(0.97, 0.9389601, 0.5044, 1)
 light_energy = 0.998
 light_indirect_energy = 0.0
@@ -86,7 +86,6 @@ surface_material_override/0 = ExtResource("3_uniji")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=355279338]
 transform = Transform3D(1, 0, 0, 0, 0.92050487, -0.39073113, 0, 0.39073113, 0.92050487, -0.88, 0.95, 0)
-visible = false
 mesh = SubResource("SphereMesh_1e0yn")
 
 [node name="Monkey" parent="." unique_id=1515414089 instance=ExtResource("4_3uixo")]

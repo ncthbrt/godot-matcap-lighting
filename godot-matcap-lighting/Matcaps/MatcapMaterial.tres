@@ -2,20 +2,17 @@
 
 [ext_resource type="Shader" uid="uid://bms8oqv3l5d7m" path="res://Matcaps/MatcapMaterial.gdshader" id="1_xratq"]
 [ext_resource type="Texture2D" uid="uid://dhgen6s6jd0rs" path="res://Matcaps/BrushStrokesFlat.png" id="2_p5iy1"]
-[ext_resource type="Texture2D" uid="uid://d22fkyqfuhr6" path="res://Matcaps/RougherMatcap.png" id="3_p5iy1"]
 
 [resource]
 resource_name = "MatcapMaterial"
 render_priority = 0
 shader = ExtResource("1_xratq")
-shader_parameter/matcaps = ExtResource("3_p5iy1")
 shader_parameter/brushstrokes = ExtResource("2_p5iy1")
 shader_parameter/baseColor = Color(0.08812546, 0.8738305, 0.63149136, 1)
 shader_parameter/shadowColor = Color(0.5298654, 0.15246406, 0.5047015, 0.7647059)
-shader_parameter/baseMatcapMask = Vector4(1, 0, 0, 0)
-shader_parameter/matcapBlend = 0.1510000071725
-shader_parameter/matcapRadius = 0.866000041135
+shader_parameter/baseSmoothness = 0.2330000110675
+shader_parameter/baseMetallic = 1.0
 shader_parameter/brushstrokeWeight = 1.0
-shader_parameter/brushstrokesMid = 0.466000022135
-shader_parameter/baseBrushstrokesMask = Vector4(1, 1, 1, 1)
-shader_parameter/brushStrokeScaleOffset = Vector4(2, 3, 0.98, 0)
+shader_parameter/brushstrokesMid = Color(0.7666199, 0.76661944, 0.76661956, 1)
+shader_parameter/brushstrokesContrast = 2.2370001062575
+shader_parameter/brushStrokeScaleOffset = Vector4(10, 10, 0, 0)

@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dxqhy4mjlketp"]
+
+[ext_resource type="Shader" uid="uid://bms8oqv3l5d7m" path="res://Matcaps/matcap_material.gdshader" id="1_cjj3w"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xbhlj"]
+load_path = "res://.godot/imported/BrushStrokesFlat.png-f15f153f0dddca5dd4ffe077d6ff4146.s3tc.ctex"
+
+[resource]
+resource_name = "MatcapMaterial"
+render_priority = 0
+shader = ExtResource("1_cjj3w")
+shader_parameter/brushstrokes = SubResource("CompressedTexture2D_xbhlj")
+shader_parameter/albedoScaleOffset = Vector4(1, 1, 0, 0)
+shader_parameter/baseAlbedo = Color(0, 0.73024696, 0.4806655, 1)
+shader_parameter/shadowColor = Color(0.6022612, 0, 0.19042358, 1)
+shader_parameter/baseSmoothness = 0.806000038285
+shader_parameter/baseMetallic = 0.0
+shader_parameter/metallicSmoothnessScaleOffset = Vector4(1, 1, 0, 0)
+shader_parameter/flatmapPow = 1.0
+shader_parameter/flatmapWeight = 0.830000039425
+shader_parameter/flatmapMid = Color(0.50140655, 0.5014065, 0.5014065, 1)
+shader_parameter/flatmapContrast = 1.5110000717725
+shader_parameter/flatmapScaleOffset = Vector4(10, 10, 0, 0)

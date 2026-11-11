@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cmyan3cmly01x"
-path="res://.godot/imported/Teapot.glb-7b8450f3cc04eb7efed83538196588c3.scn"
+uid="uid://8vg2ikpk8lpl"
+path="res://.godot/imported/Monkey.glb-217835b82085829570fd5a1e9e98baf5.scn"
 
 [deps]
 
-source_file="res://Matcaps/Teapot.glb"
-dest_files=["res://.godot/imported/Teapot.glb-7b8450f3cc04eb7efed83538196588c3.scn"]
+source_file="res://Matcaps/SampleResources/Monkey.glb"
+dest_files=["res://.godot/imported/Monkey.glb-217835b82085829570fd5a1e9e98baf5.scn"]
 
 [params]
 
@@ -24,13 +24,13 @@ nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=false
-meshes/generate_lods=false
+meshes/generate_lods=true
 meshes/create_shadow_meshes=true
-meshes/light_baking=3
+meshes/light_baking=1
 meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
-skins/use_named_skins=false
-animation/import=false
+skins/use_named_skins=true
+animation/import=true
 animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
@@ -43,24 +43,8 @@ _subresources={
 "materials": {
 "Material": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Matcaps/MatcapMaterial.tres",
+"use_external/fallback_path": "res://Matcaps/SampleResources/MatcapMaterial.tres",
 "use_external/path": "uid://dxqhy4mjlketp"
-}
-},
-"meshes": {
-"Teapot_Teapot": {
-"generate/lightmap_uv": 1,
-"generate/lods": 1,
-"generate/shadow_meshes": 1,
-"lods/normal_merge_angle": 29.0,
-"save_to_file/enabled": false,
-"save_to_file/fallback_path": "",
-"save_to_file/path": ""
-}
-},
-"nodes": {
-"PATH:Teapot": {
-"generate/occluder": 1
 }
 }
 }

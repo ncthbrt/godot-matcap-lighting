@@ -48,3 +48,11 @@ matcapBlend={
 "type": "float",
 "value": 0.151
 }
+nonMetallicFlatmaps={
+"type": "sampler3D",
+"value": ""
+}
+metallicFlatmaps={
+"type": "sampler3D",
+"value": ""
+}

@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://dc2relr3qevet"]
 
-[ext_resource type="PackedScene" uid="uid://cmyan3cmly01x" path="res://Matcaps/Teapot.glb" id="1_7c4u2"]
-[ext_resource type="SphereMesh" uid="uid://bpd43epi3hq5b" path="res://Matcaps/Sphere.tres" id="2_d5qfu"]
-[ext_resource type="Material" uid="uid://dxqhy4mjlketp" path="res://Matcaps/MatcapMaterial.tres" id="3_uniji"]
-[ext_resource type="PackedScene" uid="uid://8vg2ikpk8lpl" path="res://Matcaps/Monkey.glb" id="4_3uixo"]
-[ext_resource type="Material" uid="uid://dh3sgx8numvx7" path="res://Matcaps/MatcapMaterialPlane.tres" id="4_nqvat"]
+[ext_resource type="PackedScene" uid="uid://cmyan3cmly01x" path="res://Matcaps/SampleResources/Teapot.glb" id="1_47wky"]
+[ext_resource type="Material" uid="uid://dxqhy4mjlketp" path="res://Matcaps/SampleResources/MatcapMaterial.tres" id="2_471x3"]
+[ext_resource type="PackedScene" uid="uid://8vg2ikpk8lpl" path="res://Matcaps/SampleResources/Monkey.glb" id="3_fv0nv"]
+[ext_resource type="Material" uid="uid://dh3sgx8numvx7" path="res://Matcaps/SampleResources/MatcapMaterialPlane.tres" id="4_8v73c"]
 
 [sub_resource type="Environment" id="Environment_7c4u2"]
 background_mode = 1
@@ -39,6 +38,8 @@ volumetric_fog_length = 8.22
 volumetric_fog_ambient_inject = 0.23
 volumetric_fog_sky_affect = 0.187
 
+[sub_resource type="PrismMesh" id="PrismMesh_47wky"]
+
 [sub_resource type="SphereMesh" id="SphereMesh_1e0yn"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_dlcij"]
@@ -53,11 +54,11 @@ fov = 59.1
 far = 63.03
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1644692361]
-transform = Transform3D(-0.65749675, -0.68644774, -0.31062403, 0.74661326, -0.649021, -0.14608303, -0.10132314, -0.32796517, 0.93924034, 0, 25.029999, 4.7683716e-07)
+transform = Transform3D(-0.6536338, -0.75359, -0.06974786, 0.7546164, -0.65597796, 0.015707316, -0.057589933, -0.04236605, 0.99744093, 0, 25.029999, 4.7683716e-07)
 light_color = Color(0.97, 0.9389601, 0.5044, 1)
-light_energy = 0.998
-light_indirect_energy = 0.0
-light_volumetric_fog_energy = 3.053
+light_energy = 1.767
+light_indirect_energy = 0.53
+light_volumetric_fog_energy = 2.027
 shadow_enabled = true
 shadow_normal_bias = 1.947
 shadow_opacity = 0.0
@@ -71,33 +72,32 @@ directional_shadow_max_distance = 140.1
 directional_shadow_pancake_size = 684.5
 sky_mode = 1
 
-[node name="Teapot" parent="." unique_id=2116033524 instance=ExtResource("1_7c4u2")]
+[node name="Teapot" parent="." unique_id=2116033524 instance=ExtResource("1_47wky")]
 transform = Transform3D(0.96126163, 0, -0.2756375, 0, 1, 0, 0.2756375, 0, 0.96126163, 0, 0, -4)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=577408328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 1.01, 0)
-visible = false
-mesh = ExtResource("2_d5qfu")
+mesh = SubResource("PrismMesh_47wky")
+surface_material_override/0 = ExtResource("2_471x3")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1640432841]
 transform = Transform3D(1, 0, 0, 0, 0.92050487, -0.39073113, 0, 0.39073113, 0.92050487, -0.88, 0.95, 0)
 mesh = SubResource("SphereMesh_1e0yn")
-surface_material_override/0 = ExtResource("3_uniji")
+surface_material_override/0 = ExtResource("2_471x3")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=355279338]
 transform = Transform3D(1, 0, 0, 0, 0.92050487, -0.39073113, 0, 0.39073113, 0.92050487, -0.88, 0.95, 0)
 mesh = SubResource("SphereMesh_1e0yn")
 
-[node name="Monkey" parent="." unique_id=1515414089 instance=ExtResource("4_3uixo")]
+[node name="Monkey" parent="." unique_id=1515414089 instance=ExtResource("3_fv0nv")]
 transform = Transform3D(0.9225381, 0, -0.38590604, 0, 1, 0, 0.38590604, 0, 0.9225381, 0.528, 1.4, -0.84)
-visible = false
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=693207785]
-transform = Transform3D(0.9438009, 0, 0.3305144, 0, 1, 0, -0.3305144, 0, 0.9438009, 3.668, 2.83, -0.68)
-light_color = Color(1, 0.12156863, 0.13725491, 1)
-light_energy = 6.586
+transform = Transform3D(-0.052335937, 0, 0.99862945, 0, 1, 0, -0.99862945, 0, -0.052335937, 4.513, 3.74, 3.32)
+light_color = Color(0.63315755, 0.50006634, 1, 1)
+light_energy = 1.881
 light_indirect_energy = 3.619
-light_volumetric_fog_energy = 8.368
+light_volumetric_fog_energy = 0.0
 light_size = 0.196
 light_specular = 0.0
 shadow_enabled = true
@@ -105,10 +105,10 @@ shadow_blur = 0.849
 distance_fade_begin = 0.0
 distance_fade_shadow = 96.37
 distance_fade_length = 25.45
-omni_range = 3.082
-omni_attenuation = 0.811
+omni_range = 10.472
+omni_attenuation = 0.776
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=562145317]
-transform = Transform3D(1000, 0, 0, 0, 1000, 0, 0, 0, 1000, 0, 0.13, 0)
+transform = Transform3D(1000, 0, 0, 0, 1000, 0, 0, 0, 1000, 0.05990866, -0.076952875, 0.07939017)
 mesh = SubResource("PlaneMesh_dlcij")
-surface_material_override/0 = ExtResource("4_nqvat")
+surface_material_override/0 = ExtResource("4_8v73c")

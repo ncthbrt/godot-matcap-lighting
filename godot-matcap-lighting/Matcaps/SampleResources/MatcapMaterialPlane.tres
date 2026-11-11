@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dh3sgx8numvx7"]
+
+[ext_resource type="Shader" uid="uid://bms8oqv3l5d7m" path="res://Matcaps/matcap_material.gdshader" id="1_4ftkv"]
+[ext_resource type="Texture2D" uid="uid://dhgen6s6jd0rs" path="res://Matcaps/BrushStrokesFlat.png" id="2_emfur"]
+
+[resource]
+resource_name = "MatcapMaterial"
+render_priority = 0
+shader = ExtResource("1_4ftkv")
+shader_parameter/brushstrokes = ExtResource("2_emfur")
+shader_parameter/baseColor = Color(1, 1, 1, 1)
+shader_parameter/shadowColor = Color(0.718152, 0.17386395, 0.29542437, 1)
+shader_parameter/baseSmoothness = 0.0
+shader_parameter/baseMetallic = 0.0
+shader_parameter/flatmapPow = 1.0
+shader_parameter/flatmapWeight = 0.0
+shader_parameter/flatmapMid = Color(0.50140655, 0.5014065, 0.5014065, 1)
+shader_parameter/flatmapContrast = 1.0
+shader_parameter/flatmapScaleOffset = Vector4(1, 1, 0, 0)

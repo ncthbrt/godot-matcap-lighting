@@ -1,21 +1,22 @@
 [gd_scene format=3 uid="uid://dc2relr3qevet"]
 
 [ext_resource type="PackedScene" uid="uid://cmyan3cmly01x" path="res://Matcaps/SampleResources/Teapot.glb" id="1_47wky"]
-[ext_resource type="Material" uid="uid://dxqhy4mjlketp" path="res://Matcaps/SampleResources/MatcapMaterial.tres" id="2_471x3"]
+[ext_resource type="Material" uid="uid://dxqhy4mjlketp" path="res://Matcaps/SampleResources/MetallicMatcapMaterial.tres" id="2_471x3"]
+[ext_resource type="Material" uid="uid://bg75wj7n0t2fh" path="res://Matcaps/SampleResources/NonMetallicMatcapMaterial.tres" id="3_471x3"]
 [ext_resource type="PackedScene" uid="uid://8vg2ikpk8lpl" path="res://Matcaps/SampleResources/Monkey.glb" id="3_fv0nv"]
 [ext_resource type="Material" uid="uid://dh3sgx8numvx7" path="res://Matcaps/SampleResources/MatcapMaterialPlane.tres" id="4_8v73c"]
 
 [sub_resource type="Environment" id="Environment_7c4u2"]
 background_mode = 1
-background_color = Color(0.62059855, 0.45279187, 0.12350354, 1)
-background_energy_multiplier = 1.5
+background_color = Color(0.693726, 0.5157282, 0.13847524, 1)
+background_energy_multiplier = 1.6
 ambient_light_source = 1
 ambient_light_energy = 0.0
 tonemap_mode = 4
-tonemap_exposure = 0.42
+tonemap_exposure = 0.28
 tonemap_white = 2.3
 tonemap_agx_white = 2.93
-tonemap_agx_contrast = 1.77
+tonemap_agx_contrast = 1.65
 glow_enabled = true
 glow_normalized = true
 glow_intensity = 1.88
@@ -29,14 +30,15 @@ fog_light_energy = 1.25
 fog_density = 0.0217
 fog_height_density = 5.2296
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.0472
-volumetric_fog_albedo = Color(0.37187055, 0.6204995, 0.87350637, 1)
-volumetric_fog_emission = Color(0.25030932, 0.49231848, 0.8221194, 1)
-volumetric_fog_gi_inject = 1.34
-volumetric_fog_anisotropy = -0.22
-volumetric_fog_length = 8.22
+volumetric_fog_density = 0.0807
+volumetric_fog_albedo = Color(0.58044606, 0.4961927, 0.4724567, 1)
+volumetric_fog_emission = Color(0.3861501, 0.1556719, 0.012801745, 1)
+volumetric_fog_emission_energy = 6.65
+volumetric_fog_gi_inject = 1.44
+volumetric_fog_anisotropy = -0.06
+volumetric_fog_length = 91.34
 volumetric_fog_ambient_inject = 0.23
-volumetric_fog_sky_affect = 0.187
+volumetric_fog_sky_affect = 0.352
 
 [sub_resource type="PrismMesh" id="PrismMesh_47wky"]
 
@@ -51,25 +53,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 1.91)
 environment = SubResource("Environment_7c4u2")
 current = true
 fov = 59.1
-far = 63.03
+far = 56.68
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1644692361]
-transform = Transform3D(-0.6536338, -0.75359, -0.06974786, 0.7546164, -0.65597796, 0.015707316, -0.057589933, -0.04236605, 0.99744093, 0, 25.029999, 4.7683716e-07)
-light_color = Color(0.97, 0.9389601, 0.5044, 1)
-light_energy = 1.767
-light_indirect_energy = 0.53
-light_volumetric_fog_energy = 2.027
+transform = Transform3D(0.5299394, -0.6382028, -0.55844474, 0.42529824, -0.36970627, 0.82609814, -0.73367864, -0.67528784, 0.07550469, 0, 25.029999, 4.7683716e-07)
+light_color = Color(0.9869891, 0.8075471, 0.53543, 1)
+light_energy = 3.415
+light_indirect_energy = 0.786
+light_volumetric_fog_energy = 2.153
+light_specular = 0.231
 shadow_enabled = true
-shadow_normal_bias = 1.947
-shadow_opacity = 0.0
-shadow_blur = 0.0
-directional_shadow_split_1 = 0.38
-directional_shadow_split_2 = 0.533
-directional_shadow_split_3 = 0.785
+shadow_bias = 0.388
+shadow_opacity = 0.7
+shadow_blur = 0.936
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.286
+directional_shadow_split_2 = 0.54
+directional_shadow_split_3 = 0.725
 directional_shadow_blend_splits = true
-directional_shadow_fade_start = 0.199
-directional_shadow_max_distance = 140.1
-directional_shadow_pancake_size = 684.5
+directional_shadow_fade_start = 0.055
+directional_shadow_max_distance = 7.8
+directional_shadow_pancake_size = 8.6
 sky_mode = 1
 
 [node name="Teapot" parent="." unique_id=2116033524 instance=ExtResource("1_47wky")]
@@ -83,30 +87,27 @@ surface_material_override/0 = ExtResource("2_471x3")
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1640432841]
 transform = Transform3D(1, 0, 0, 0, 0.92050487, -0.39073113, 0, 0.39073113, 0.92050487, -0.88, 0.95, 0)
 mesh = SubResource("SphereMesh_1e0yn")
-surface_material_override/0 = ExtResource("2_471x3")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=355279338]
-transform = Transform3D(1, 0, 0, 0, 0.92050487, -0.39073113, 0, 0.39073113, 0.92050487, -0.88, 0.95, 0)
-mesh = SubResource("SphereMesh_1e0yn")
+surface_material_override/0 = ExtResource("3_471x3")
 
 [node name="Monkey" parent="." unique_id=1515414089 instance=ExtResource("3_fv0nv")]
 transform = Transform3D(0.9225381, 0, -0.38590604, 0, 1, 0, 0.38590604, 0, 0.9225381, 0.528, 1.4, -0.84)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=693207785]
-transform = Transform3D(-0.052335937, 0, 0.99862945, 0, 1, 0, -0.99862945, 0, -0.052335937, 4.513, 3.74, 3.32)
-light_color = Color(0.63315755, 0.50006634, 1, 1)
-light_energy = 1.881
-light_indirect_energy = 3.619
-light_volumetric_fog_energy = 0.0
+transform = Transform3D(-0.05233594, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, -0.05233594, 3.082, 3.448, -1.187)
+light_color = Color(0.9872183, 0, 0.34341154, 1)
+light_energy = 3.162
+light_indirect_energy = 4.491
+light_volumetric_fog_energy = 0.725
 light_size = 0.196
 light_specular = 0.0
 shadow_enabled = true
-shadow_blur = 0.849
+shadow_bias = 0.164
+shadow_blur = 1.824
 distance_fade_begin = 0.0
 distance_fade_shadow = 96.37
 distance_fade_length = 25.45
-omni_range = 10.472
-omni_attenuation = 0.776
+omni_range = 2.896
+omni_attenuation = -1.993
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=562145317]
 transform = Transform3D(1000, 0, 0, 0, 1000, 0, 0, 0, 1000, 0.05990866, -0.076952875, 0.07939017)

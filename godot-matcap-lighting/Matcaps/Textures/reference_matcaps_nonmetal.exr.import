@@ -2,16 +2,16 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://de2m7guwcjrs2"
-path="res://.godot/imported/reference_flatmaps_metal.exr-c5e5b655bf815a8188bf584873ff8f34.ctex3d"
+uid="uid://d3lo7grk5r1nd"
+path="res://.godot/imported/reference_matcaps_nonmetal.exr-e9a88b1b39d3969161eb347c9e45981b.ctex3d"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Matcaps/reference_flatmaps_metal.exr"
-dest_files=["res://.godot/imported/reference_flatmaps_metal.exr-c5e5b655bf815a8188bf584873ff8f34.ctex3d"]
+source_file="res://Matcaps/Textures/reference_matcaps_nonmetal.exr"
+dest_files=["res://.godot/imported/reference_matcaps_nonmetal.exr-e9a88b1b39d3969161eb347c9e45981b.ctex3d"]
 
 [params]
 

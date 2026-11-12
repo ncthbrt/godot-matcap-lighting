@@ -1,17 +1,24 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dh3sgx8numvx7"]
 
 [ext_resource type="Shader" uid="uid://bms8oqv3l5d7m" path="res://Matcaps/matcap_material.gdshader" id="1_4ftkv"]
-[ext_resource type="Texture2D" uid="uid://dhgen6s6jd0rs" path="res://Matcaps/BrushStrokesFlat.png" id="2_emfur"]
+
+[sub_resource type="Gradient" id="Gradient_f8o23"]
+offsets = PackedFloat32Array(0, 0.70508474, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.9881356, 0.9881356, 0.9881356, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xbhlj"]
+gradient = SubResource("Gradient_f8o23")
 
 [resource]
 resource_name = "MatcapMaterial"
 render_priority = 0
 shader = ExtResource("1_4ftkv")
-shader_parameter/brushstrokes = ExtResource("2_emfur")
-shader_parameter/baseColor = Color(1, 1, 1, 1)
-shader_parameter/shadowColor = Color(0.718152, 0.17386395, 0.29542437, 1)
-shader_parameter/baseSmoothness = 0.0
+shader_parameter/albedoScaleOffset = Vector4(1, 1, 0, 0)
+shader_parameter/baseAlbedo = Color(0.6266261, 0.6536372, 0.2731493, 1)
+shader_parameter/lightShadowGradient = SubResource("GradientTexture1D_xbhlj")
+shader_parameter/baseSmoothness = 0.1030000048925
 shader_parameter/baseMetallic = 0.0
+shader_parameter/metallicSmoothnessScaleOffset = Vector4(1, 1, 0, 0)
 shader_parameter/flatmapPow = 1.0
 shader_parameter/flatmapWeight = 0.0
 shader_parameter/flatmapMid = Color(0.50140655, 0.5014065, 0.5014065, 1)

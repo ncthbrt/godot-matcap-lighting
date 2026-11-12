@@ -43,8 +43,8 @@ _subresources={
 "materials": {
 "Material": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Matcaps/SampleResources/MatcapMaterial.tres",
-"use_external/path": "uid://dxqhy4mjlketp"
+"use_external/fallback_path": "res://Matcaps/SampleResources/NonMetallicMatcapMaterial.tres",
+"use_external/path": "uid://bg75wj7n0t2fh"
 }
 }
 }

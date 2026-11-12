@@ -9,12 +9,11 @@ void vertex() {
 	faceNormalVertex = normalize((MODELVIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
-uniform sampler2D brushstrokes: filter_linear;
 uniform sampler2D albedo: hint_default_white, source_color;
 uniform vec4 albedoScaleOffset = vec4(1, 1, 0, 0);
 
 uniform vec4 baseAlbedo: source_color = vec4(1, 1, 1, 1); 
-uniform vec4 shadowColor: source_color = vec4(0, 0, 0, 1);
+uniform sampler2D lightShadowGradient: hint_default_white, filter_linear, repeat_disable;
 
 uniform sampler2D metallicSmoothnessMap: hint_default_white, filter_linear;
 uniform float baseSmoothness: hint_range(0.0, 1.0) = 0.5;
@@ -45,7 +44,7 @@ void fragment() {
 	evaluatedSmoothness = baseSmoothness * metallicSmoothness.a;
 	evaluatedMetallic = (metallicSmoothness.r * baseMetallic);
 	vec4 flatmapSample = sampleFlatmap(evaluatedSmoothness, evaluatedMetallic,  UV * flatmapScaleOffset.xy + flatmapScaleOffset.zw);
-	evaluatedFlatmap = clamp(mix(flatmapMid, flatmapSample * flatmapContrast + (flatmapMid-flatmapContrast/2.0), flatFactor * flatmapWeight), vec4(0), vec4(1)).xyz;
+	evaluatedFlatmap = clamp(mix(vec4(1), mix(flatmapMid, flatmapSample * flatmapContrast + (flatmapMid-flatmapContrast/2.0), flatFactor), flatmapWeight), vec4(0), vec4(1)).xyz;
 	ALBEDO = vec3(1,1,1);	
 	tangent =  TANGENT;
 	binormal =  BINORMAL;
@@ -53,10 +52,8 @@ void fragment() {
 
 void light() {
 	vec3 matcap = sampleMatcap(evaluatedSmoothness, evaluatedMetallic, LIGHT, -NORMAL, binormal, tangent).rgb;
-	vec3 color = evaluatedAlbedo * LIGHT_COLOR / PI;
-	vec3 shadows = DIFFUSE_LIGHT;
-	if(LIGHT_IS_DIRECTIONAL) {
-		shadows = shadowColor.rgb * shadowColor.a;
-	}
-	DIFFUSE_LIGHT += mix(ATTENUATION * shadows, ATTENUATION * color, matcap * evaluatedFlatmap);
+	vec3 color = evaluatedAlbedo * LIGHT_COLOR / PI;	
+	vec3 evaluatedMatcap = matcap * evaluatedFlatmap;
+	vec3 matcapColor = texture(lightShadowGradient, vec2(evaluatedMatcap.r, 0.5)).rgb;
+	DIFFUSE_LIGHT += mix(vec3(0), matcapColor * color, ATTENUATION);
 }

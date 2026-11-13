@@ -15,5 +15,7 @@ build_matcaps() {
     magick montage -background '#000000FF' -define exr:color-type=RGBA -geometry "$size+0+0" "${directory}/nonmetal_*.exr"   "${output_file}_nonmetal.exr"
 }
 
-build_matcaps "./Blender/MatcapBases" "./godot-matcap-lighting/Matcaps/reference_matcaps" "1024x512"
-build_matcaps "./Blender/FlatmapBases" "./godot-matcap-lighting/Matcaps/reference_flatmaps" "512x512"
+
+# build_matcaps "./Blender/MatcapBases" "./godot-matcap-lighting/Matcaps/Textures/reference_matcaps" "1024x512"
+# build_matcaps "./Blender/FlatmapBases" "./godot-matcap-lighting/Matcaps/Textures/reference_flatmaps" "512x512"
+magick montage -background '#000000FF' -define exr:color-type=RGBA -geometry "512x512+0+0" "./Blender/Flatmaps/metal_*.exr"   "./godot-matcap-lighting/Matcaps/Textures/flatmaps.exr"

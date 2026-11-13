@@ -2,8 +2,7 @@ const float STEEPNESS = 0.1;
 
 global uniform sampler3D nonMetallicMatcaps: repeat_disable, filter_linear;
 global uniform sampler3D metallicMatcaps: repeat_disable, filter_linear;
-global uniform sampler3D nonMetallicFlatmaps: repeat_disable, filter_linear;
-global uniform sampler3D metallicFlatmaps: repeat_disable, filter_linear;
+global uniform sampler3D flatmaps: repeat_disable, filter_linear;
 global uniform float matcapRadius;
 global uniform float matcapBlend;
 
@@ -45,15 +44,7 @@ vec4 sampleMatcap(float smoothness, float metallic, vec3 light, vec3 normal, vec
 	return mix(mix(matcapChannels1, matcapChannels2, blendFactor), mix(matcapChannels3, matcapChannels4, blendFactor), metallic);	
 }
 
-vec4 sampleFlatmap(float smoothness, float metallic, vec2 uv) {
+vec4 sampleFlatmap(float smoothness, vec2 uv) {
 	vec3 matcapUVs = vec3(uv, getMatcapW(smoothness));	
-	vec4 matcapChannels1 = vec4(0);
-	vec4 matcapChannels2 = vec4(0);	
-	if(metallic < 1.0)	{
-		matcapChannels1 = texture(nonMetallicFlatmaps, matcapUVs);
-	}
-	if(metallic > 0.0) {
-		matcapChannels2 = texture(metallicFlatmaps, matcapUVs);		
-	} 	
-	return mix(matcapChannels1, matcapChannels2, metallic);	
+	return texture(flatmaps, matcapUVs);	
 }

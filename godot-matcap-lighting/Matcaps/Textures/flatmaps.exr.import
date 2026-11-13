@@ -1,0 +1,29 @@
+[remap]
+
+importer="3d_texture"
+type="CompressedTexture3D"
+uid="uid://1wdwtvibqq03"
+path.bptc="res://.godot/imported/flatmaps.exr-4ba0d4148c488ab53d06eb17f30706de.bptc.ctex3d"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://Matcaps/Textures/flatmaps.exr"
+dest_files=["res://.godot/imported/flatmaps.exr-4ba0d4148c488ab53d06eb17f30706de.bptc.ctex3d"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=2
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/horizontal=3
+slices/vertical=3

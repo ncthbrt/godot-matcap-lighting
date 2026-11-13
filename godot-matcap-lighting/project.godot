@@ -62,11 +62,7 @@ matcapBlend={
 "type": "float",
 "value": 0.06
 }
-nonMetallicFlatmaps={
+flatmaps={
 "type": "sampler3D",
-"value": "res://Matcaps/Textures/reference_flatmaps_nonmetal.exr"
-}
-metallicFlatmaps={
-"type": "sampler3D",
-"value": "res://Matcaps/Textures/reference_flatmaps_metal.exr"
+"value": "res://Matcaps/Textures/flatmaps.exr"
 }

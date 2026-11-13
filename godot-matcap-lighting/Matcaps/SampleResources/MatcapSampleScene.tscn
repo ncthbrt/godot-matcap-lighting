@@ -56,11 +56,11 @@ fov = 59.1
 far = 56.68
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1644692361]
-transform = Transform3D(0.5299394, -0.6382028, -0.55844474, 0.42529824, -0.36970627, 0.82609814, -0.73367864, -0.67528784, 0.07550469, 0, 25.029999, 4.7683716e-07)
+transform = Transform3D(-0.6998048, -0.03202407, 0.7136153, 0.61518437, -0.5347717, 0.57928103, 0.3630703, 0.844389, 0.3939369, 0, 25.029999, 4.7683716e-07)
 light_color = Color(0.9869891, 0.8075471, 0.53543, 1)
-light_energy = 3.415
-light_indirect_energy = 0.786
-light_volumetric_fog_energy = 2.153
+light_energy = 3.056
+light_indirect_energy = 4.478
+light_volumetric_fog_energy = 3.384
 light_specular = 0.231
 shadow_enabled = true
 shadow_bias = 0.388

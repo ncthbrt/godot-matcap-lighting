@@ -66,3 +66,7 @@ flatmaps={
 "type": "sampler3D",
 "value": "res://Matcaps/Textures/flatmaps.exr"
 }
+matcapNoise={
+"type": "sampler2D",
+"value": "::NoiseTexture2D_f8o23"
+}

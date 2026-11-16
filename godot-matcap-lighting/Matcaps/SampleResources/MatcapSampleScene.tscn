@@ -8,13 +8,13 @@
 
 [sub_resource type="Environment" id="Environment_7c4u2"]
 background_mode = 1
-background_color = Color(0.693726, 0.5157282, 0.13847524, 1)
-background_energy_multiplier = 1.6
+background_color = Color(0.1501039, 0.10260963, 0.00936172, 1)
+background_energy_multiplier = 2.29
 ambient_light_source = 1
 ambient_light_energy = 0.0
-tonemap_mode = 4
-tonemap_exposure = 0.28
-tonemap_white = 2.3
+tonemap_mode = 2
+tonemap_exposure = 0.39
+tonemap_white = 9.95
 tonemap_agx_white = 2.93
 tonemap_agx_contrast = 1.65
 glow_enabled = true
@@ -31,8 +31,8 @@ fog_density = 0.0217
 fog_height_density = 5.2296
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.0807
-volumetric_fog_albedo = Color(0.58044606, 0.4961927, 0.4724567, 1)
-volumetric_fog_emission = Color(0.3861501, 0.1556719, 0.012801745, 1)
+volumetric_fog_albedo = Color(0.3963417, 0.6587397, 0.4122742, 1)
+volumetric_fog_emission = Color(0.17343971, 0.12685782, 0.08012686, 1)
 volumetric_fog_emission_energy = 6.65
 volumetric_fog_gi_inject = 1.44
 volumetric_fog_anisotropy = -0.06
@@ -56,9 +56,9 @@ fov = 59.1
 far = 56.68
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1644692361]
-transform = Transform3D(-0.6998048, -0.03202407, 0.7136153, 0.61518437, -0.5347717, 0.57928103, 0.3630703, 0.844389, 0.3939369, 0, 25.029999, 4.7683716e-07)
-light_color = Color(0.9869891, 0.8075471, 0.53543, 1)
-light_energy = 3.056
+transform = Transform3D(-0.1942342, 0.3403282, -0.9200268, 1.6398559e-07, 0.93788844, 0.3469356, 0.98095447, 0.06738664, -0.18217026, 0, 25.029999, 4.7683716e-07)
+light_color = Color(0.6508102, 0.05912832, 0.7601024, 1)
+light_energy = 1.62
 light_indirect_energy = 4.478
 light_volumetric_fog_energy = 3.384
 light_specular = 0.231
@@ -93,11 +93,11 @@ surface_material_override/0 = ExtResource("3_471x3")
 transform = Transform3D(0.9225381, 0, -0.38590604, 0, 1, 0, 0.38590604, 0, 0.9225381, 0.528, 1.4, -0.84)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=693207785]
-transform = Transform3D(-0.05233594, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, -0.05233594, 3.082, 3.448, -1.187)
-light_color = Color(0.9872183, 0, 0.34341154, 1)
-light_energy = 3.162
+transform = Transform3D(-0.05233594, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, -0.05233594, -2.113, 3.448, -1.187)
+light_color = Color(0.043380775, 0.8340184, 0.7759889, 1)
+light_energy = 2.803
 light_indirect_energy = 4.491
-light_volumetric_fog_energy = 0.725
+light_volumetric_fog_energy = 2.359
 light_size = 0.196
 light_specular = 0.0
 shadow_enabled = true
@@ -106,7 +106,7 @@ shadow_blur = 1.824
 distance_fade_begin = 0.0
 distance_fade_shadow = 96.37
 distance_fade_length = 25.45
-omni_range = 2.896
+omni_range = 3.601
 omni_attenuation = -1.993
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=562145317]

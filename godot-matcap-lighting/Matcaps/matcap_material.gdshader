@@ -25,6 +25,9 @@ uniform float flatmapWeight: hint_range(0, 1);
 uniform float flatmapMid = 0.5;
 uniform float flatmapContrast: hint_range(0.0, 5.0) = 1;
 uniform vec4 flatmapScaleOffset = vec4(1, 1, 0, 0);
+uniform vec3 fresnel: source_color = vec3(1, 1, 1);
+uniform float fresnelNoiseWeight: hint_range(0.0, 1.0) = 0.5;
+uniform float fresnelStep: hint_range(0.0, 1.0) = 0.9;
 
 uniform sampler2D normalMap: hint_normal;
 
@@ -34,6 +37,7 @@ varying float evaluatedMetallic;
 varying vec3 evaluatedAlbedo;
 varying vec3 binormal;
 varying vec3 tangent;
+varying vec4 flatmapSample;
 
 void fragment() {
 	NORMAL_MAP = texture(normalMap, UV).rgb;
@@ -42,8 +46,8 @@ void fragment() {
 	vec4 metallicSmoothness = texture(metallicSmoothnessMap, UV * metallicSmoothnessScaleOffset.xy + metallicSmoothnessScaleOffset.zw);
 	evaluatedSmoothness = baseSmoothness * metallicSmoothness.a;
 	evaluatedMetallic = (metallicSmoothness.r * baseMetallic);
-	vec4 flatmapSample = sampleFlatmap(evaluatedSmoothness, UV * flatmapScaleOffset.xy + flatmapScaleOffset.zw);
-	float flatFactor = 1.0 - pow(clamp(1.0 - abs(dot(faceNormalVertex, NORMAL)), 0, 1), flatmapPow);
+	flatmapSample = sampleFlatmap(evaluatedSmoothness, UV * flatmapScaleOffset.xy + flatmapScaleOffset.zw);
+	float flatFactor = pow(clamp(dot(faceNormalVertex, NORMAL), 0, 1), flatmapPow);
 	evaluatedFlatmap = mix(vec4(1), mix(vec4(1), (flatmapSample * flatmapContrast-flatmapContrast/2.0 + flatmapMid), flatFactor), flatmapWeight).xyz;
 	ALBEDO = vec3(1,1,1);	
 	tangent =  TANGENT;
@@ -55,5 +59,13 @@ void light() {
 	vec3 color = evaluatedAlbedo * LIGHT_COLOR / PI;	
 	vec3 evaluatedMatcap = matcap * evaluatedFlatmap;
 	vec3 matcapColor = texture(lightShadowGradient, vec2(evaluatedMatcap.r, 0.5)).rgb;
-	DIFFUSE_LIGHT += mix(vec3(0), matcapColor * color, ATTENUATION);
+	DIFFUSE_LIGHT += mix(vec3(0), matcapColor * color, ATTENUATION);	
+	float dotNormalView =  dot(NORMAL, VIEW);
+	float oneMinusDotPow5 = pow(1.0 - dotNormalView, 5.0);
+	vec3 fresnelColor = vec3(0.1 * evaluatedSmoothness * LIGHT_COLOR / PI);
+	vec3 fresnelTerm =  fresnelColor + (1.0 - fresnelColor) * oneMinusDotPow5;
+	vec3 fresnelA = 17.6513846022 * (fresnelColor - 0.1428571429)+ 8.1666666667 * (1.0 - fresnelColor);
+	vec3 fresnelAbsortion = evaluatedMetallic * fresnelA * dotNormalView * pow(1.0 - dotNormalView, 6);
+	fresnelTerm -= fresnelAbsortion;
+	DIFFUSE_LIGHT += calculateFresnel(LIGHT_COLOR, fresnel, NORMAL, VIEW, evaluatedSmoothness, evaluatedMetallic, UV, fresnelNoiseWeight, fresnelStep) * ATTENUATION;
 }

@@ -3,6 +3,7 @@ const float STEEPNESS = 0.1;
 global uniform sampler3D nonMetallicMatcaps: repeat_disable, filter_linear;
 global uniform sampler3D metallicMatcaps: repeat_disable, filter_linear;
 global uniform sampler3D flatmaps: repeat_disable, filter_linear;
+global uniform sampler2D matcapNoise: filter_linear;
 global uniform float matcapRadius;
 global uniform float matcapBlend;
 
@@ -47,4 +48,17 @@ vec4 sampleMatcap(float smoothness, float metallic, vec3 light, vec3 normal, vec
 vec4 sampleFlatmap(float smoothness, vec2 uv) {
 	vec3 matcapUVs = vec3(uv, getMatcapW(smoothness));	
 	return texture(flatmaps, matcapUVs);	
+}
+
+vec3 calculateFresnel(vec3 lightColor, vec3 fresnel, vec3 normal, vec3 view, float smoothness, float metallic, vec2 uv, float noiseWeight, float fresnelStep){
+	vec3 fresnelColor = vec3(0.1 * smoothness * lightColor / PI);
+	vec3 noise = texture(matcapNoise, uv).rgb;
+	float dotNormalView =  dot(normal, view) + (noise.r*noiseWeight - noiseWeight / 2.0);
+	float oneMinusDotPow5 = pow(1.0 - dotNormalView, 5.0);
+	vec3 fresnelTerm =  fresnelColor + (1.0 - fresnelColor) * oneMinusDotPow5;
+	vec3 fresnelA = 17.6513846022 * (fresnelColor - 0.1428571429)+ 8.1666666667 * (1.0 - fresnelColor);
+	vec3 fresnelAbsortion = metallic * fresnelA * dotNormalView * pow(1.0 - dotNormalView, 6);
+	
+	fresnelTerm -= fresnelAbsortion;
+	return fresnel * fresnelTerm;
 }

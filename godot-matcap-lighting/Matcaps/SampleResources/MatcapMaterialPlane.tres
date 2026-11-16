@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://bms8oqv3l5d7m" path="res://Matcaps/matcap_material.gdshader" id="1_4ftkv"]
 
 [sub_resource type="Gradient" id="Gradient_f8o23"]
-offsets = PackedFloat32Array(0, 0.70508474, 1)
+offsets = PackedFloat32Array(0, 0.43728814, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0.9881356, 0.9881356, 0.9881356, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_xbhlj"]
@@ -14,13 +14,16 @@ resource_name = "MatcapMaterial"
 render_priority = 0
 shader = ExtResource("1_4ftkv")
 shader_parameter/albedoScaleOffset = Vector4(1, 1, 0, 0)
-shader_parameter/baseAlbedo = Color(0.6266261, 0.6536372, 0.2731493, 1)
+shader_parameter/baseAlbedo = Color(0.5034192, 0.94009554, 0.71030396, 1)
 shader_parameter/lightShadowGradient = SubResource("GradientTexture1D_xbhlj")
 shader_parameter/baseSmoothness = 0.1030000048925
 shader_parameter/baseMetallic = 0.0
 shader_parameter/metallicSmoothnessScaleOffset = Vector4(1, 1, 0, 0)
 shader_parameter/flatmapPow = 1.0
-shader_parameter/flatmapWeight = 0.0
-shader_parameter/flatmapMid = Color(0.50140655, 0.5014065, 0.5014065, 1)
-shader_parameter/flatmapContrast = 1.0
-shader_parameter/flatmapScaleOffset = Vector4(1, 1, 0, 0)
+shader_parameter/flatmapWeight = 0.74000003515
+shader_parameter/flatmapMid = 1.835
+shader_parameter/flatmapContrast = 2.442000115995
+shader_parameter/flatmapScaleOffset = Vector4(100, 1000, 0, 0)
+shader_parameter/fresnel = Color(0.37603712, 0.0006679586, 0.50553024, 1)
+shader_parameter/fresnelNoiseWeight = 0.5
+shader_parameter/fresnelStep = 0.9
